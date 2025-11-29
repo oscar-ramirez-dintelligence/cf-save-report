@@ -1,0 +1,18 @@
+# This file specifies files that are *not* uploaded to Google Cloud
+.gcloudignore
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+env/
+scripts/
+config/
+*.md
+.vscode/
+.idea/
+*.log

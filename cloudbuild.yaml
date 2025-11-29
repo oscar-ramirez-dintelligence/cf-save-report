@@ -1,0 +1,23 @@
+steps:
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args:
+      - gcloud
+      - functions
+      - deploy
+      - save-report-to-bq
+      - --gen2
+      - --runtime=python313
+      - --region=us-central1
+      - --source=./function
+      - --entry-point=process_cfdi
+      - --trigger-topic=save-report
+      - --memory=256MB
+      - --timeout=60s
+      - --max-instances=100
+      - --set-env-vars=GCP_PROJECT=dev-io-dintelligence-similares,BQ_DATASET=cfdi_reports,BQ_TABLE=facturas
+      - --project=dev-io-dintelligence-similares
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 600s
